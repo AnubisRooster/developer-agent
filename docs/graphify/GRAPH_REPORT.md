@@ -1,7 +1,7 @@
-# Graph Report - developer-agent  (2026-10-26)
+# Graph Report - developer-agent  (2026-11-02)
 
 ## Corpus Check
-- 54 files · ~51,326 words
+- 54 files · ~54,701 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: .example 1, (none) 1, .jsonl 1)
 
