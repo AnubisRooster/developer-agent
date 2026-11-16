@@ -1,4 +1,4 @@
-# Graph Report - developer-agent  (2026-11-09)
+# Graph Report - developer-agent  (2026-11-16)
 
 ## Corpus Check
 - 54 files · ~54,701 words
@@ -6,28 +6,29 @@
 - Unclassified: 4 file(s) not represented in the graph (top: .example 1, (none) 1, .jsonl 1)
 
 ## Summary
-- 480 nodes · 882 edges · 26 communities (11 shown, 15 thin omitted)
-- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 75 edges (avg confidence: 0.9)
+- 480 nodes · 883 edges · 27 communities (12 shown, 15 thin omitted)
+- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 71 edges (avg confidence: 0.9)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
-- AgentEvent
 - orchestrator.py
+- AgentEvent
 - get_secrets()
 - main.py
+- GitHubIntegration
 - integrations
-- test_webhooks.py
+- WorkflowEngine
 - models.py
 - ToolRegistry
-- test_workflows.py
 - SlackIntegration
 - confluence.py
-- GitHubIntegration
 - GmailIntegration
+- test_webhooks.py
 - build_failed.yaml
 - jira_created.yaml
 - pr_opened.yaml
 - JiraIntegration
+- JenkinsIntegration
 
 ## God Nodes (most connected - your core abstractions)
 1. `get_secrets()` - 32 edges
@@ -48,23 +49,23 @@
   events/bus.py → database/models.py
 - `WorkflowEngine` --uses--> `WorkflowRun`  [INFERRED]
   workflows/engine.py → database/models.py
-- `TestConversationMemory` --uses--> `ConversationMemory`  [INFERRED]
-  tests/test_agent.py → agent/memory.py
-- `_agent_summarize()` --calls--> `LLMClient`  [EXTRACTED]
-  main.py → agent/orchestrator.py
+- `TestWorkflowEngine` --uses--> `EventBus`  [INFERRED]
+  tests/test_workflows.py → events/bus.py
+- `WorkflowEngine` --uses--> `EventBus`  [INFERRED]
+  workflows/engine.py → events/bus.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (26 total, 15 thin omitted)
+## Communities (27 total, 15 thin omitted)
 
-### Community 0 - "AgentEvent"
-Cohesion: 0.05
-Nodes (17): get_engine(), get_session(), EventBus, AgentEvent, EventSource, verify_webhook_signature(), TestAgentEvent, TestEventBus (+9 more)
-
-### Community 1 - "orchestrator.py"
+### Community 0 - "orchestrator.py"
 Cohesion: 0.05
 Nodes (11): ConversationMemory, LLMClient, Orchestrator, ActionPlan, Planner, PlanStep, TestConversationMemory, TestLLMClient (+3 more)
+
+### Community 1 - "AgentEvent"
+Cohesion: 0.07
+Nodes (12): EventBus, AgentEvent, EventSource, verify_webhook_signature(), TestAgentEvent, TestEventBus, TestVerifyWebhookSignature, github_webhook() (+4 more)
 
 ### Community 2 - "get_secrets()"
 Cohesion: 0.06
@@ -72,23 +73,27 @@ Nodes (7): AppSecrets, get_secrets(), redact(), RedactingFilter, TestAppSecrets,
 
 ### Community 3 - "main.py"
 Cohesion: 0.06
-Nodes (12): JenkinsIntegration, _agent_summarize(), _build_orchestrator(), chat(), cli(), run(), _setup_logging(), _setup_workflow_engine() (+4 more)
+Nodes (11): _agent_summarize(), _build_orchestrator(), chat(), cli(), run(), _setup_logging(), _setup_workflow_engine(), webhook_server() (+3 more)
 
-### Community 4 - "integrations"
+### Community 4 - "GitHubIntegration"
+Cohesion: 0.09
+Nodes (6): _chat_loop(), _print_banner(), start_chat(), GitHubIntegration, TestCLIChat, TestGitHubIntegration
+
+### Community 5 - "integrations"
 Cohesion: 0.06
 Nodes (32): agent, log_file, log_level, name, version, enabled, database, url (+24 more)
 
-### Community 5 - "test_webhooks.py"
-Cohesion: 0.08
-Nodes (8): _chat_loop(), _print_banner(), start_chat(), TestCLIChat, client(), TestGitHubWebhook, TestHealthEndpoint, TestSlackWebhook
+### Community 6 - "WorkflowEngine"
+Cohesion: 0.10
+Nodes (9): TestLoadWorkflow, TestWorkflowAction, TestWorkflowEngine, _is_coroutine(), WorkflowEngine, load_all_workflows(), load_workflow(), WorkflowAction (+1 more)
 
-### Community 6 - "models.py"
-Cohesion: 0.16
-Nodes (10): Base, CachedSummary, Event, ToolOutput, WorkflowRun, db_session(), TestCachedSummaryModel, TestEventModel (+2 more)
+### Community 7 - "models.py"
+Cohesion: 0.14
+Nodes (12): Base, CachedSummary, Event, get_engine(), get_session(), ToolOutput, WorkflowRun, db_session() (+4 more)
 
-### Community 8 - "test_workflows.py"
-Cohesion: 0.20
-Nodes (6): TestLoadWorkflow, TestWorkflowAction, load_all_workflows(), load_workflow(), WorkflowAction, WorkflowDefinition
+### Community 12 - "test_webhooks.py"
+Cohesion: 0.17
+Nodes (4): client(), TestGitHubWebhook, TestHealthEndpoint, TestSlackWebhook
 
 ### Community 13 - "build_failed.yaml"
 Cohesion: 0.18
@@ -108,17 +113,17 @@ Nodes (10): actions, args, description, on_failure, tool, channel, description, 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `get_secrets()` connect `get_secrets()` to `AgentEvent`, `orchestrator.py`, `main.py`, `test_webhooks.py`, `models.py`, `SlackIntegration`, `confluence.py`, `GitHubIntegration`, `GmailIntegration`, `JiraIntegration`?**
+- **Why does `get_secrets()` connect `get_secrets()` to `orchestrator.py`, `AgentEvent`, `main.py`, `GitHubIntegration`, `models.py`, `SlackIntegration`, `confluence.py`, `GmailIntegration`, `test_webhooks.py`, `JiraIntegration`, `JenkinsIntegration`?**
   _High betweenness centrality (0.109) - this node is a cross-community bridge._
-- **Are the 8 inferred relationships involving `AgentEvent` (e.g. with `EventBus` and `TestAgentEvent`) actually correct?**
-  _`AgentEvent` has 8 INFERRED edges - model-reasoned connections that need verification._
-- **Should `AgentEvent` be split into smaller, more focused modules?**
-  _Cohesion score 0.05405405405405406 - nodes in this community are weakly interconnected._
-- **Why does `Orchestrator` connect `orchestrator.py` to `main.py`, `models.py`, `ToolRegistry`?**
+- **Are the 4 inferred relationships involving `AgentEvent` (e.g. with `EventBus` and `TestAgentEvent`) actually correct?**
+  _`AgentEvent` has 4 INFERRED edges - model-reasoned connections that need verification._
+- **Should `orchestrator.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.053939714436805924 - nodes in this community are weakly interconnected._
+- **Why does `Orchestrator` connect `orchestrator.py` to `ToolRegistry`, `main.py`, `models.py`?**
   _High betweenness centrality (0.066) - this node is a cross-community bridge._
 - **Are the 5 inferred relationships involving `EventBus` (e.g. with `Event` and `AgentEvent`) actually correct?**
   _`EventBus` has 5 INFERRED edges - model-reasoned connections that need verification._
-- **Should `orchestrator.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.053939714436805924 - nodes in this community are weakly interconnected._
-- **Why does `WorkflowEngine` connect `AgentEvent` to `test_workflows.py`, `main.py`, `models.py`?**
+- **Should `AgentEvent` be split into smaller, more focused modules?**
+  _Cohesion score 0.07138535995160314 - nodes in this community are weakly interconnected._
+- **Why does `WorkflowEngine` connect `WorkflowEngine` to `AgentEvent`, `main.py`, `models.py`?**
   _High betweenness centrality (0.063) - this node is a cross-community bridge._
