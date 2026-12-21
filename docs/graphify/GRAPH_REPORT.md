@@ -1,4 +1,4 @@
-# Graph Report - developer-agent  (2026-12-15)
+# Graph Report - developer-agent  (2026-12-21)
 
 ## Corpus Check
 - 54 files · ~55,070 words
@@ -119,7 +119,7 @@ _Questions this graph is uniquely positioned to answer:_
   _`AgentEvent` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **Should `orchestrator.py` be split into smaller, more focused modules?**
   _Cohesion score 0.053939714436805924 - nodes in this community are weakly interconnected._
-- **Why does `Orchestrator` connect `orchestrator.py` to `ToolRegistry`, `main.py`, `models.py`?**
+- **Why does `Orchestrator` connect `orchestrator.py` to `main.py`, `models.py`, `ToolRegistry`?**
   _High betweenness centrality (0.066) - this node is a cross-community bridge._
 - **Are the 5 inferred relationships involving `EventBus` (e.g. with `Event` and `AgentEvent`) actually correct?**
   _`EventBus` has 5 INFERRED edges - model-reasoned connections that need verification._
